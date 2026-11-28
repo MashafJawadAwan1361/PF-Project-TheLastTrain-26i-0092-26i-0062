@@ -1,19 +1,16 @@
 # include "util.h"
 # include <iostream>
 using namespace std;
-
 // Primitive helper utilities, clamping, and screen control
-
 int clampInt(int val,int minVal,int maxVal)
 {
-int result=val;
-if(result<minVal)
-result=minVal;
-if(result>maxVal)
-result=maxVal;
-return result;
+int r=val;
+if(r<minVal)
+r=minVal;
+if(r>maxVal)
+r=maxVal;
+return r;
 }
-
 void trimWhitespace(char* str)
 {
 if(str==nullptr)
@@ -23,33 +20,32 @@ for(;str[len]!='\0';)
 len++;
 if(len==0)
 return;
-int start=0;
+int s=0;
 bool space=true;
-for(;start<len&&space==true;)
+for(;s<len&&space;)
 {
-if(str[start]==' '||str[start]=='\t'||str[start]=='\n'||str[start]=='\r')
-start++;
+if(str[s]==' '||str[s]=='\t'||str[s]=='\n'||str[s]=='\r')
+s++;
 else
 space=false;
 }
-int end=len-1;
+int e=len-1;
 space=true;
-for(;end>=start&&space==true;)
+for(;e>=s&&space;)
 {
-if(str[end]==' '||str[end]=='\t'||str[end]=='\n'||str[end]=='\r')
-end--;
+if(str[e]==' '||str[e]=='\t'||str[e]=='\n'||str[e]=='\r')
+e--;
 else
 space=false;
 }
 int k=0;
-for(int i=start;i<=end;i++)
+for(int i=s;i<=e;i++)
 {
 str[k]=str[i];
 k++;
 }
 str[k]='\0';
 }
-
 bool stringEquals(const char* a,const char* b)
 {
 if(a==nullptr||b==nullptr)
@@ -65,7 +61,6 @@ if(a[i]=='\0'&&b[i]=='\0')
 return true;
 return false;
 }
-
 void printHeader(const char* title)
 {
 if(title==nullptr)
@@ -82,7 +77,6 @@ for(int i=0;i<len+8;i++)
 cout<<"=";
 cout<<endl;
 }
-
 void clearScreen()
 {
 for(int i=0;i<30;i++)
