@@ -1,9 +1,7 @@
 # include "physics.h"
 # include "util.h"
 using namespace std;
-
 // Movement validation and resource adjustments without structures
-
 bool isDirectlyConnected(int fromF,int fromR,int toF,int toR,const char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR-1],char& outConnType)
 {
 outConnType=CONN_NONE;
@@ -72,7 +70,7 @@ if(lowF==2||lowF==4||lowF==5)
 lowOk=true;
 if(highF==2||highF==4||highF==5)
 highOk=true;
-if(lowOk==true&&highOk==true)
+if(lowOk&&highOk)
 {
 outConnType='2';
 return true;
@@ -80,7 +78,6 @@ return true;
 }
 return false;
 }
-
 bool canTraverse(int targetFloor,int targetRoom,char connType,const char inventory[MAX_INVENTORY_CAPACITY],int inventoryCount,int emergencyTripsLeft,bool lift2Operational)
 {
 if(targetFloor<1||targetFloor>NUM_FLOORS)
@@ -93,13 +90,13 @@ if(connType=='S'||connType=='1')
 return true;
 if(connType==CONN_LOCKED_DOOR)
 {
-if(hasItem(inventory,inventoryCount,ENT_MASTER_KEY)==true)
+if(hasItem(inventory,inventoryCount,ENT_MASTER_KEY))
 return true;
 return false;
 }
 if(connType=='2')
 {
-if(lift2Operational==true)
+if(lift2Operational)
 return true;
 if(emergencyTripsLeft>0)
 return true;
@@ -107,7 +104,6 @@ return false;
 }
 return false;
 }
-
 void applyResourceDelta(int& energy,int& time,int deltaEnergy,int deltaTime)
 {
 energy=energy+deltaEnergy;
@@ -115,12 +111,10 @@ time=time+deltaTime;
 energy=clampInt(energy,0,MAX_ENERGY);
 time=clampInt(time,0,MAX_TIME);
 }
-
 void applyScoreDelta(int& score,int deltaScore)
 {
 score=score+deltaScore;
 }
-
 bool hasItem(const char inventory[MAX_INVENTORY_CAPACITY],int inventoryCount,char itemSymbol)
 {
 for(int i=0;i<inventoryCount&&i<MAX_INVENTORY_CAPACITY;i++)
@@ -130,7 +124,6 @@ return true;
 }
 return false;
 }
-
 bool addItem(char inventory[MAX_INVENTORY_CAPACITY],int& inventoryCount,char itemSymbol)
 {
 if(itemSymbol==ENT_NONE)
@@ -143,7 +136,6 @@ inventory[inventoryCount]=itemSymbol;
 inventoryCount++;
 return true;
 }
-
 bool removeItem(char inventory[MAX_INVENTORY_CAPACITY],int& inventoryCount,char itemSymbol)
 {
 int place=-1;
