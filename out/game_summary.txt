@@ -1,29 +1,29 @@
 THE LAST TRAIN - GAME SUMMARY
-RESULT           : VICTORY
-FINAL SCORE      : 520 / 520
-REMAINING ENERGY : 23 / 100
-REMAINING TIME   : 3 / 100
+RESULT           : DEFEAT
+FINAL SCORE      : 10 / 520
+REMAINING ENERGY : 41 / 100
+REMAINING TIME   : 0 / 100
 
 OBJECTIVES CHECKLIST
-[X] Master Key collected (+10)
-[X] Clue Digit 4 found (+10)
-[X] Clue Digit 2 found (+10)
+[ ] Master Key collected (+10)
+[ ] Clue Digit 4 found (+10)
+[ ] Clue Digit 2 found (+10)
 [X] Clue Digit 7 found (+10)
-[X] Cabinet unlocked (code 427) (+30)
-[X] Train Key acquired (+10)
-[X] Fuse collected
-[X] Fuse installed at Control Panel (+20)
-[X] Lift Pass collected (+20)
-[X] Lift 2 working normally
-[X] Passenger rescued (+100)
-[X] Cat Carrier collected
-[X] Cat secured (+100)
-[X] Train prepared and boarded (+100)
-[X] Full mission victory (+100)
+[ ] Cabinet unlocked (code 427) (+30)
+[ ] Train Key acquired (+10)
+[ ] Fuse collected
+[ ] Fuse installed at Control Panel (+20)
+[ ] Lift Pass collected (+20)
+[ ] Lift 2 working normally
+[ ] Passenger rescued (+100)
+[ ] Cat Carrier collected
+[ ] Cat secured (+100)
+[ ] Train prepared and boarded (+100)
+[ ] Full mission victory (+100)
 
 SESSION AUDIT
-Objectives completed : 15 of 15
-Points from objectives : 520
-Score recorded in game : 520
+Objectives completed : 1 of 15
+Points from objectives : 10
+Score recorded in game : 10
 Score check : OK
-End reason : Train boarded, full mission complete
+End reason : Time reached 0

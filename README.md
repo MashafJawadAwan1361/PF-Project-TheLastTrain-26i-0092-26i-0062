@@ -11,7 +11,7 @@ This project strictly follows primitive procedural programming concepts:
 - **No dynamic memory**: only fixed-size arrays are used, and every array index is checked before use, so the program cannot leak memory.
 - `include/`: Modular C++ header definitions (`config.h`, `state.h`, `level.h`, `simulator.h`, `physics.h`, `switches.h`, `logger.h`, `util.h`, `viewer_iface.h`).
 - `src/core/`: Modular implementation files.
-- `data/`: Building map (`building.txt`), configuration (`initial-state.txt`) and test input (`test_win.txt`).
+- `data/`: Building map (`building.txt`), configuration (`initial-state.txt`) and test inputs (`test_win.txt`, `test_random.txt`).
 - `out/`: Runtime save states (`savegame.txt`) and session summary reports (`game_summary.txt`).
 - `docs/`: Blueprint diagrams (`Project_Diagram.jpg`) and documentation.
 
@@ -51,8 +51,9 @@ Step by step:
 1. Choose `1` for a new game (or `2` to load `out/savegame.txt`).
 2. Enter a starting floor (1-5) and room (1-4).
 3. Use the numbered menu: 1 Move, 2 Inspect, 3 Collect, 4 Use, 5 Unlock cabinet, 6 Board train, 7 Map, 8 Objectives, 9 Save, 10 Load, 11 Help, 0 Quit.
-4. The game ends when you board the train at F5-R2, or when Energy or Time reaches 0.
-5. At the end, the report is written to `out/game_summary.txt`. Choosing Quit also saves the game to `out/savegame.txt`.
+4. After every successful action (move, inspect, collect, use, unlock, board, load) the updated building map is printed. It shows `[P]` in your room and only the items that are still in each room.
+5. The game ends when you board the train at F5-R2, or when Energy or Time reaches 0.
+6. At the end, the report is written to `out/game_summary.txt`. Choosing Quit also saves the game to `out/savegame.txt`.
 
 Tip: starting in F4-R2 makes a full 520 / 520 victory possible.
 
@@ -85,5 +86,7 @@ diff summary1.txt summary2.txt
 3. `fc` should say "no differences encountered" and `diff` should print nothing. This shows the moves, Energy, Time, score and summary are identical in both runs.
 
 ## Output Files
+The sample files in `out/` come from one complete game played with random inputs (`data/test_random.txt`). It ends when Time reaches 0. To make them again: `last_train < data\test_random.txt` (Windows) or `./last_train < data/test_random.txt` (Linux / macOS).
+
 - `out/savegame.txt`: player room, Energy, Time, score, emergency trips, inventory, objectives, and the items left in every room.
 - `out/game_summary.txt`: result, final score, remaining Energy and Time, objectives checklist with points, and session audit.

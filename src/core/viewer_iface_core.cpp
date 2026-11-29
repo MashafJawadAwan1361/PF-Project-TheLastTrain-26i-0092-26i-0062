@@ -53,7 +53,7 @@ cout<<"You can see:"<<endl;
 for(int i=0;i<entityCount&&i<MAX_ENTITIES_PER_ROOM;i++)
 cout<<"  "<<roomEntities[floor-1][room-1][i]<<"  "<<getEntityName(roomEntities[floor-1][room-1][i])<<endl;
 }
-void renderAsciiBuilding(int playerFloor,int playerRoom)
+void renderAsciiBuilding(int playerFloor,int playerRoom,const char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM],const int entityCounts[NUM_FLOORS][ROOMS_PER_FLOOR])
 {
 ifstream file("data/building.txt");
 if(file.is_open()==false)
@@ -65,6 +65,8 @@ printHeader("BUILDING MAP");
 char line[MAX_LINE_LEN];
 bool done=false;
 int ln=0;
+int itemFloor=0;
+int itemStart=0;
 for(;done==false&&file.getline(line,MAX_LINE_LEN);)
 {
 int len=0;
@@ -77,6 +79,27 @@ len--;
 }
 if(len==0&&ln>0)
 done=true;
+else if(itemFloor>0)
+{
+for(int r=0;r<ROOMS_PER_FLOOR;r++)
+{
+int start=itemStart+12*r;
+for(int k=1;k<=11;k++)
+{
+if(start+k<len)
+line[start+k]=' ';
+}
+int count=entityCounts[itemFloor-1][r];
+for(int i=0;i<count&&i<4;i++)
+{
+int pos=start+2+3*i;
+if(pos<len)
+line[pos]=roomEntities[itemFloor-1][r][i];
+}
+}
+itemFloor=0;
+cout<<line<<endl;
+}
 else
 {
 int p=0;
@@ -88,6 +111,11 @@ if(line[i]=='F'&&line[i+1]>='1'&&line[i+1]<='5'&&line[i+2]=='-'&&line[i+3]=='R'&
 p=i;
 found=true;
 }
+}
+if(found)
+{
+itemFloor=line[p+1]-'0';
+itemStart=p-2;
 }
 if(found&&line[p+1]-'0'==playerFloor&&playerRoom>=1&&playerRoom<=ROOMS_PER_FLOOR)
 {

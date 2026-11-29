@@ -81,8 +81,11 @@ cout<<"That room does not exist. Try again."<<endl;
 }
 cout<<"You start in F"<<playerFloor<<"-R"<<playerRoom<<"."<<endl;
 }
+if(running)
+renderAsciiBuilding(playerFloor,playerRoom,roomEntities,entityCounts);
 for(;running;)
 {
+bool acted=false;
 renderDashboard(playerFloor,playerRoom,energy,time,score,inventory,inventoryCount,emergencyTripsLeft);
 cout<<endl;
 cout<<"1. Move to another room"<<endl;
@@ -174,13 +177,13 @@ ok=false;
 }
 }
 if(ok)
-handleMoveCommand(targetFloor,targetRoom,playerFloor,playerRoom,energy,time,horizontalConn,inventory,inventoryCount,emergencyTripsLeft,objectives[OBJ_LIFT2_ACTIVE]);
+acted=handleMoveCommand(targetFloor,targetRoom,playerFloor,playerRoom,energy,time,horizontalConn,inventory,inventoryCount,emergencyTripsLeft,objectives[OBJ_LIFT2_ACTIVE]);
 else if(running)
 cout<<"Invalid input. Please enter numbers."<<endl;
 }
 else if(choice==2)
 {
-handleInspectCommand(playerFloor,playerRoom,energy,time,roomEntities,entityCounts[playerFloor-1][playerRoom-1],objectives,score);
+acted=handleInspectCommand(playerFloor,playerRoom,energy,time,roomEntities,entityCounts[playerFloor-1][playerRoom-1],objectives,score);
 }
 else if(choice==3)
 {
@@ -196,6 +199,7 @@ running=false;
 else
 {
 bool got=handleCollectCommand(item,playerFloor,playerRoom,energy,time,score,roomEntities,entityCounts[playerFloor-1][playerRoom-1],inventory,inventoryCount,objectives);
+acted=got;
 if(got&&item==ENT_EMERGENCY_CARD)
 {
 emergencyTripsLeft=3;
@@ -216,6 +220,7 @@ running=false;
 else
 {
 bool used=handleUseCommand(item,playerFloor,playerRoom,energy,time,score,inventory,inventoryCount,objectives);
+acted=used;
 char gone=ENT_NONE;
 if(used&&item==ENT_MEDICAL_KIT)
 gone=ENT_PASSENGER;
@@ -262,6 +267,7 @@ if(handleUnlockCabinetCommand(code,playerFloor,playerRoom,objectives,score,roomE
 {
 applyResourceDelta(energy,time,COST_ITEM_USE_ENERGY,COST_ITEM_USE_TIME);
 addItem(inventory,inventoryCount,ENT_CABINET_TRAIN_KEY);
+acted=true;
 }
 }
 }
@@ -274,6 +280,7 @@ cout<<"You need the Train Key. Unlock the cabinet in F5-R1 first."<<endl;
 else
 {
 objectives[OBJ_TRAIN_PREPARED]=true;
+acted=true;
 applyScoreDelta(score,SCORE_PREPARE_TRAIN);
 cout<<"You start the engine and board the last train! (+"<<SCORE_PREPARE_TRAIN<<")"<<endl;
 if(objectives[OBJ_PASSENGER_RESCUED]&&objectives[OBJ_CAT_SECURED])
@@ -288,7 +295,7 @@ cout<<"You escaped, but not everyone was rescued. No victory bonus."<<endl;
 }
 else if(choice==7)
 {
-renderAsciiBuilding(playerFloor,playerRoom);
+renderAsciiBuilding(playerFloor,playerRoom,roomEntities,entityCounts);
 }
 else if(choice==8)
 {
@@ -304,7 +311,10 @@ cout<<"Could not save the game. Make sure the out folder exists."<<endl;
 else if(choice==10)
 {
 if(loadGameStateFromFile(saveFile,playerFloor,playerRoom,energy,time,score,inventory,inventoryCount,objectives,emergencyTripsLeft,roomEntities,entityCounts))
+{
 cout<<"Saved game loaded."<<endl;
+acted=true;
+}
 else
 cout<<"No valid saved game found."<<endl;
 }
@@ -328,6 +338,8 @@ else if(choice!=-2)
 {
 cout<<"Invalid option. Choose a number from the menu."<<endl;
 }
+if(acted)
+renderAsciiBuilding(playerFloor,playerRoom,roomEntities,entityCounts);
 if(running&&checkEndConditions(energy,time,objectives))
 {
 running=false;
