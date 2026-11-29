@@ -225,13 +225,17 @@ if(gone!=ENT_NONE)
 {
 int f=playerFloor-1;
 int r=playerRoom-1;
-int place=-1;
-for(int i=0;i<entityCounts[f][r]&&place==-1;i++)
+int place=0;
+bool found=false;
+for(int i=0;i<entityCounts[f][r]&&found==false;i++)
 {
 if(roomEntities[f][r][i]==gone)
+{
 place=i;
+found=true;
 }
-if(place!=-1)
+}
+if(found)
 {
 for(int i=place;i<entityCounts[f][r]-1;i++)
 roomEntities[f][r][i]=roomEntities[f][r][i+1];
@@ -448,13 +452,17 @@ if(currentFloor<1||currentFloor>NUM_FLOORS||currentRoom<1||currentRoom>ROOMS_PER
 return false;
 int f=currentFloor-1;
 int r=currentRoom-1;
-int place=-1;
-for(int i=0;i<entityCount&&i<MAX_ENTITIES_PER_ROOM&&place==-1;i++)
+int place=0;
+bool found=false;
+for(int i=0;i<entityCount&&i<MAX_ENTITIES_PER_ROOM&&found==false;i++)
 {
 if(roomEntities[f][r][i]==itemSymbol)
+{
 place=i;
+found=true;
 }
-if(place==-1)
+}
+if(found==false)
 {
 cout<<"There is no such item in this room."<<endl;
 return false;
@@ -659,13 +667,17 @@ applyScoreDelta(score,SCORE_TRAIN_KEY);
 cout<<"You take the Train Key. (+"<<SCORE_TRAIN_KEY<<")"<<endl;
 int f=currentFloor-1;
 int r=currentRoom-1;
-int place=-1;
-for(int i=0;i<entityCount&&i<MAX_ENTITIES_PER_ROOM&&place==-1;i++)
+int place=0;
+bool found=false;
+for(int i=0;i<entityCount&&i<MAX_ENTITIES_PER_ROOM&&found==false;i++)
 {
 if(roomEntities[f][r][i]==ENT_CABINET_TRAIN_KEY)
+{
 place=i;
+found=true;
 }
-if(place!=-1)
+}
+if(found)
 {
 for(int i=place;i<entityCount-1;i++)
 roomEntities[f][r][i]=roomEntities[f][r][i+1];

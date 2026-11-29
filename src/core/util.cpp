@@ -13,15 +13,14 @@ return r;
 }
 void trimWhitespace(char* str)
 {
+int len=0,s=0,e=0,k=0;
+bool space=true;
 if(str==nullptr)
 return;
-int len=0;
 for(;str[len]!='\0';)
 len++;
 if(len==0)
 return;
-int s=0;
-bool space=true;
 for(;s<len&&space;)
 {
 if(str[s]==' '||str[s]=='\t'||str[s]=='\n'||str[s]=='\r')
@@ -29,7 +28,7 @@ s++;
 else
 space=false;
 }
-int e=len-1;
+e=len-1;
 space=true;
 for(;e>=s&&space;)
 {
@@ -38,7 +37,6 @@ e--;
 else
 space=false;
 }
-int k=0;
 for(int i=s;i<=e;i++)
 {
 str[k]=str[i];
@@ -65,17 +63,7 @@ void printHeader(const char* title)
 {
 if(title==nullptr)
 return;
-int len=0;
-for(;title[len]!='\0';)
-len++;
-cout<<endl;
-for(int i=0;i<len+8;i++)
-cout<<"=";
-cout<<endl;
-cout<<"=== "<<title<<" ==="<<endl;
-for(int i=0;i<len+8;i++)
-cout<<"=";
-cout<<endl;
+cout<<title<<endl;
 }
 void clearScreen()
 {

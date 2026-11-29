@@ -20,24 +20,8 @@ cout<<"Location : F"<<playerFloor<<"-R"<<playerRoom;
 if(playerFloor>=1&&playerFloor<=NUM_FLOORS&&playerRoom>=1&&playerRoom<=ROOMS_PER_FLOOR)
 cout<<" ("<<roomNames[playerFloor-1][playerRoom-1]<<")";
 cout<<endl;
-cout<<"Energy   : "<<energy<<" / "<<MAX_ENERGY<<"  [";
-for(int i=1;i<=10;i++)
-{
-if(energy>=i*10)
-cout<<"#";
-else
-cout<<".";
-}
-cout<<"]"<<endl;
-cout<<"Time     : "<<time<<" / "<<MAX_TIME<<"  [";
-for(int i=1;i<=10;i++)
-{
-if(time>=i*10)
-cout<<"#";
-else
-cout<<".";
-}
-cout<<"]"<<endl;
+cout<<"Energy   : "<<energy<<" / "<<MAX_ENERGY<<endl;
+cout<<"Time     : "<<time<<" / "<<MAX_TIME<<endl;
 cout<<"Score    : "<<score<<" / 520"<<endl;
 cout<<"Lift 2 emergency trips left : "<<emergencyTripsLeft<<endl;
 cout<<"Inventory ("<<inventoryCount<<"/"<<MAX_INVENTORY_CAPACITY<<") : ";
@@ -95,13 +79,17 @@ if(len==0&&ln>0)
 done=true;
 else
 {
-int p=-1;
-for(int i=2;i+4<len&&p==-1;i++)
+int p=0;
+bool found=false;
+for(int i=2;i+4<len&&found==false;i++)
 {
 if(line[i]=='F'&&line[i+1]>='1'&&line[i+1]<='5'&&line[i+2]=='-'&&line[i+3]=='R'&&line[i+4]=='1'&&line[i-2]=='|')
+{
 p=i;
+found=true;
 }
-if(p!=-1&&line[p+1]-'0'==playerFloor&&playerRoom>=1&&playerRoom<=ROOMS_PER_FLOOR)
+}
+if(found&&line[p+1]-'0'==playerFloor&&playerRoom>=1&&playerRoom<=ROOMS_PER_FLOOR)
 {
 int pos=p-2+12*(playerRoom-1)+8;
 if(pos+2<len)

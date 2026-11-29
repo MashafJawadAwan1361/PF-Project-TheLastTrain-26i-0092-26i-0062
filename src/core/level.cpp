@@ -64,13 +64,17 @@ items=false;
 }
 else
 {
-int p=-1;
-for(int i=2;i+4<len&&p==-1;i++)
+int p=0;
+bool match=false;
+for(int i=2;i+4<len&&match==false;i++)
 {
 if(line[i]=='F'&&line[i+1]>='1'&&line[i+1]<='5'&&line[i+2]=='-'&&line[i+3]=='R'&&line[i+4]=='1'&&line[i-2]=='|')
+{
 p=i;
+match=true;
 }
-if(p!=-1)
+}
+if(match)
 {
 floor=line[p+1]-'0';
 start=p-2;
@@ -119,13 +123,17 @@ char key[MAX_LINE_LEN];
 char value[MAX_LINE_LEN];
 for(;file.getline(line,MAX_LINE_LEN);)
 {
-int col=-1;
-for(int i=0;line[i]!='\0'&&col==-1;i++)
+int col=0;
+bool found=false;
+for(int i=0;line[i]!='\0'&&found==false;i++)
 {
 if(line[i]==':')
+{
 col=i;
+found=true;
 }
-if(col!=-1)
+}
+if(found)
 {
 for(int i=0;i<col;i++)
 key[i]=line[i];

@@ -14,12 +14,11 @@ return false;
 if(fromF==toF)
 {
 int small=fromR;
-int big=toR;
-if(toR<fromR)
-{
+if(toR<small)
 small=toR;
-big=fromR;
-}
+int big=fromR;
+if(toR>big)
+big=toR;
 if(big-small!=1)
 return false;
 char c=horizontalConn[fromF-1][small-1];
@@ -32,49 +31,40 @@ if(c==CONN_SOLID_WALL)
 outConnType=CONN_SOLID_WALL;
 return false;
 }
-int lowF=fromF,lowR=fromR,highF=toF,highR=toR;
-if(toF<fromF)
-{
-lowF=toF;
-lowR=toR;
-highF=fromF;
-highR=fromR;
-}
-if(lowF==1&&lowR==1&&highF==2&&highR==1)
+if((fromF==1&&fromR==1&&toF==2&&toR==1)||(fromF==2&&fromR==1&&toF==1&&toR==1))
 {
 outConnType='S';
 return true;
 }
-if(lowF==2&&lowR==1&&highF==3&&highR==1)
+if((fromF==2&&fromR==1&&toF==3&&toR==1)||(fromF==3&&fromR==1&&toF==2&&toR==1))
 {
 outConnType='S';
 return true;
 }
-if(lowF==4&&lowR==1&&highF==5&&highR==1)
+if((fromF==4&&fromR==1&&toF==5&&toR==1)||(fromF==5&&fromR==1&&toF==4&&toR==1))
 {
 outConnType='S';
 return true;
 }
-if(lowF==1&&highF==2)
-{
-if((lowR==2||lowR==3)&&(highR==2||highR==3))
+bool fromLift1=false,toLift1=false;
+if((fromF==1||fromF==2)&&(fromR==2||fromR==3))
+fromLift1=true;
+if((toF==1||toF==2)&&(toR==2||toR==3))
+toLift1=true;
+if(fromLift1&&toLift1&&fromF!=toF)
 {
 outConnType='1';
 return true;
 }
-}
-if(lowR==4&&highR==4)
-{
-bool lowOk=false,highOk=false;
-if(lowF==2||lowF==4||lowF==5)
-lowOk=true;
-if(highF==2||highF==4||highF==5)
-highOk=true;
-if(lowOk&&highOk)
+bool fromLift2=false,toLift2=false;
+if((fromF==2||fromF==4||fromF==5)&&fromR==4)
+fromLift2=true;
+if((toF==2||toF==4||toF==5)&&toR==4)
+toLift2=true;
+if(fromLift2&&toLift2&&fromF!=toF)
 {
 outConnType='2';
 return true;
-}
 }
 return false;
 }
@@ -138,13 +128,17 @@ return true;
 }
 bool removeItem(char inventory[MAX_INVENTORY_CAPACITY],int& inventoryCount,char itemSymbol)
 {
-int place=-1;
-for(int i=0;i<inventoryCount&&i<MAX_INVENTORY_CAPACITY&&place==-1;i++)
+int place=0;
+bool found=false;
+for(int i=0;i<inventoryCount&&i<MAX_INVENTORY_CAPACITY&&found==false;i++)
 {
 if(inventory[i]==itemSymbol)
+{
 place=i;
+found=true;
 }
-if(place==-1)
+}
+if(found==false)
 return false;
 for(int i=place;i<inventoryCount-1;i++)
 inventory[i]=inventory[i+1];

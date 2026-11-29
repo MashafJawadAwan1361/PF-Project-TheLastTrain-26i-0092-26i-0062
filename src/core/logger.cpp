@@ -73,13 +73,17 @@ char key[MAX_LINE_LEN];
 char value[MAX_LINE_LEN];
 for(;file.getline(line,MAX_LINE_LEN);)
 {
-int col=-1;
-for(int i=0;line[i]!='\0'&&col==-1;i++)
+int col=0;
+bool found=false;
+for(int i=0;line[i]!='\0'&&found==false;i++)
 {
 if(line[i]==':')
+{
 col=i;
+found=true;
 }
-if(col!=-1)
+}
+if(found)
 {
 for(int i=0;i<col;i++)
 key[i]=line[i];
@@ -228,9 +232,7 @@ SCORE_SECURE_CAT,
 SCORE_PREPARE_TRAIN,
 SCORE_MISSION_VICTORY
 };
-file<<"========================================"<<endl;
-file<<"     THE LAST TRAIN - GAME SUMMARY"<<endl;
-file<<"========================================"<<endl;
+file<<"THE LAST TRAIN - GAME SUMMARY"<<endl;
 if(victory)
 file<<"RESULT           : VICTORY"<<endl;
 else
@@ -240,7 +242,6 @@ file<<"REMAINING ENERGY : "<<remainingEnergy<<" / "<<MAX_ENERGY<<endl;
 file<<"REMAINING TIME   : "<<remainingTime<<" / "<<MAX_TIME<<endl;
 file<<endl;
 file<<"OBJECTIVES CHECKLIST"<<endl;
-file<<"--------------------"<<endl;
 int done=0;
 int pts=0;
 for(int i=0;i<NUM_OBJECTIVES-1;i++)
@@ -260,7 +261,6 @@ file<<endl;
 }
 file<<endl;
 file<<"SESSION AUDIT"<<endl;
-file<<"-------------"<<endl;
 file<<"Objectives completed : "<<done<<" of "<<NUM_OBJECTIVES-1<<endl;
 file<<"Points from objectives : "<<pts<<endl;
 file<<"Score recorded in game : "<<score<<endl;
